@@ -74,6 +74,8 @@
   const status = form.querySelector('.ask__status');
   const from = form.elements.from, to = form.elements.to;
   const sms = form.querySelector('[data-sms]');
+  const viber = form.querySelector('[data-viber]');
+  const wa = form.querySelector('[data-wa]');
 
   const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const today = new Date();
@@ -109,7 +111,10 @@
       `Здравейте! Интересувам се от къща „Омая“ за ${guests} гости ` +
       `от ${bg(from.value)} до ${bg(to.value)} (${nightsWord(nights)}). ` +
       `Свободна ли е и каква е цената?` + (name ? `\n${name}` : '');
-    if (sms) sms.href = 'sms:+359877601036?&body=' + encodeURIComponent(text.value);
+    const body = encodeURIComponent(text.value);
+    if (sms) sms.href = 'sms:+359877601036?&body=' + body;
+    if (viber) viber.href = 'viber://chat?number=%2B359877601036&draft=' + body;
+    if (wa) wa.href = 'https://wa.me/359877601036?text=' + body;
     status.textContent = '';
     out.hidden = false;
     out.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
